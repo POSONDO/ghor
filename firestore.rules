@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.uid == "JOoBfE6IQvRrVRJuBR6Fc6YSwA33";
+    }
+
+    // Storefront can view active catalogue items. Only admin can change catalogue.
+    match /products/{id} {
+      allow read: if resource.data.status == "Active" || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+    match /categories/{id} {
+      allow read: if resource.data.status == "Active" || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Public checkout may create a pending order only with the storefront's required fields.
+    // Customers cannot read or modify orders after submission.
+    match /orders/{id} {
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasAll([
+          "orderId", "customerName", "phone", "address", "items",
+          "subtotal", "deliveryCharge", "total", "status", "paymentMethod", "source", "createdAt"
+        ]) &&
+        request.resource.data.customerName is string &&
+        request.resource.data.customerName.size() >= 2 &&
+        request.resource.data.phone is string &&
+        request.resource.data.phone.matches('^01[3-9][0-9]{8}$') &&
+        request.resource.data.address is string &&
+        request.resource.data.address.size() >= 8 &&
+        request.resource.data.items is list &&
+        request.resource.data.items.size() > 0 &&
+        request.resource.data.items.size() <= 30 &&
+        request.resource.data.subtotal is number &&
+        request.resource.data.deliveryCharge is number &&
+        request.resource.data.total is number &&
+        request.resource.data.total == request.resource.data.subtotal + request.resource.data.deliveryCharge &&
+        request.resource.data.status == "Pending" &&
+        request.resource.data.source == "Website" &&
+        request.resource.data.paymentMethod == "Cash on Delivery"
+      );
+      allow read, update, delete: if isAdmin();
+    }
+    match /customers/{id} { allow read, write: if isAdmin(); }
+
+    // Public presentation settings only; admin settings remain private.
+    match /settings/{key} {
+      allow read: if key in ["logo", "slider", "banner", "homepage", "themes", "pages", "tag", "store"] || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // All remaining admin collections are private.
+    match /{collectionName}/{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
