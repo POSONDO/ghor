@@ -1,0 +1,1 @@
+import {initBottomNav} from "./bottom-nav.js"; initBottomNav();

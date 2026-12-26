@@ -1,0 +1,11 @@
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>"৳"+Number(v||0).toLocaleString("en-BD"),price=p=>Number(p.salePrice??p.price??p.regularPrice??0),images=p=>(p.images?.length?p.images:(p.imageUrl?[p.imageUrl]:[])).filter(Boolean);
+let cart=JSON.parse(localStorage.getItem("pg_cart")||"[]");
+function saveCart(){localStorage.setItem("pg_cart",JSON.stringify(cart))}
+function toast(msg){const el=document.createElement('div');el.className='toast show';el.textContent=msg;document.body.append(el);setTimeout(()=>el.remove(),2200)}
+function renderCart(){const count=cart.reduce((s,x)=>s+x.qty,0),subtotal=cart.reduce((s,x)=>s+price(x.product)*x.qty,0);$('#cartSubtotal').textContent=money(subtotal);$('#goCheckout').hidden=!cart.length;$('#cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cart-line">${(x.imageUrl||images(x.product)[0])?`<img src="${safe(x.imageUrl||images(x.product)[0])}">`:'<div class="image-placeholder">✧</div>'}<div><b>${safe(x.product.name)}</b><small>${money(price(x.product))} × ${x.qty}${x.size?' • সাইজ '+safe(x.size):''}${x.color?' • রং '+safe(x.color):''}</small><div class="qty-control"><button data-dec="${safe(x.key)}">−</button><span>${x.qty}</span><button data-inc="${safe(x.key)}">+</button><button class="remove-line" data-remove="${safe(x.key)}">মুছুন</button></div></div><b>${money(price(x.product)*x.qty)}</b></div>`).join(''):'<div class="empty-state">আপনার কার্ট এখনো খালি।</div>';$$('[data-inc]').forEach(b=>b.onclick=()=>changeQty(b.dataset.inc,1));$$('[data-dec]').forEach(b=>b.onclick=()=>changeQty(b.dataset.dec,-1));$$('[data-remove]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.key!==b.dataset.remove);saveCart();renderCart()})}
+function changeQty(key,d){const x=cart.find(i=>i.key===key);if(!x)return;const stock=Number(x.product.stock??x.product.quantity??0);if(d>0&&(x.qty>=stock||stock<=0)){toast('পর্যাপ্ত স্টক নেই');return}x.qty+=d;if(x.qty<1)cart=cart.filter(i=>i.key!==key);saveCart();renderCart()}
+
+renderCart();

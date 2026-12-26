@@ -49,3 +49,77 @@ body{padding-bottom:0}
 @media(max-width:620px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:35;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #dce5dc;box-shadow:0 -3px 12px #0001;padding:5px 3px calc(5px + env(safe-area-inset-bottom));gap:2px}.bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;background:none;border:0;color:#23372d;font:600 11px 'Hind Siliguri',sans-serif;min-height:49px;cursor:pointer}.bottom-nav .nav-icon{font-size:19px;line-height:1.2}.bottom-nav .active{color:var(--green)}.cart-drawer{z-index:45}.modal-shade{z-index:55}.toast{bottom:75px}.store-header .logo{gap:7px}.store-header .brand-name{font-size:12px}.store-header .logo small{font-size:6px;letter-spacing:1px}}
 .pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px 0;flex-wrap:wrap}.pagination:empty{display:none}.pagination button,.install-go{background:#176b4c;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}.pagination button:disabled{opacity:.4;cursor:default}.receipt-download{margin:10px 0}.whatsapp-float{position:fixed;right:18px;bottom:20px;z-index:32;background:#167c46;color:white!important;display:flex;align-items:center;gap:7px;padding:12px 16px;border-radius:30px;text-decoration:none;box-shadow:0 4px 16px #0003;font-weight:600}.install-promo{position:fixed;z-index:60;bottom:24px;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));background:white;color:#172d25;padding:20px;border-radius:16px;box-shadow:0 8px 35px #0004;border:1px solid #dce6de}.install-promo p{margin:8px 0 12px}.install-close{float:right;border:0;background:#eef3ef;border-radius:50%;width:32px;height:32px;font-size:22px;cursor:pointer}.install-help{font-size:13px}.install-go{width:100%}
 @media(max-width:620px){.whatsapp-float{bottom:calc(78px + env(safe-area-inset-bottom));right:12px;padding:10px;border-radius:50%}.whatsapp-float span{display:none}.install-promo{bottom:calc(78px + env(safe-area-inset-bottom))}.bottom-nav{border-radius:15px 15px 0 0;box-shadow:0 -3px 18px #0002}.bottom-nav .nav-icon{font-family:Arial,sans-serif;font-size:22px}.bottom-nav .active{color:#176b4c;background:#edf5ef;border-radius:10px}}
+
+/* Responsive product detail and dedicated pages */
+html,body{max-width:100%;overflow-x:clip}
+body{font-size:16px}
+.store-header{gap:16px}
+.search-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--green);font:32px Arial,sans-serif;text-decoration:none}
+.detail-product,.detail-product>*,.gallery,.gallery-main,.detail-info{min-width:0;max-width:100%}
+.detail-product{width:100%;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.gallery-main{width:100%;height:auto;aspect-ratio:1/1}
+.gallery-main>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gallery-thumbs{max-width:100%}
+.product-page-main{width:calc(100% - 36px);margin:0 auto}
+.detail-description{font-size:16px}
+.detail-option label,.stock-line,.option-choice{font-size:15px}
+.detail-buy-now,.detail-add-cart{font-size:16px}
+.detail-benefits{font-size:14px}
+.install-promo{position:relative;bottom:auto;left:auto;transform:none;width:calc(100% - 24px);max-width:600px;margin:12px auto;z-index:1;box-shadow:0 2px 12px #0001}
+.page-main{max-width:760px;margin:24px auto;padding:0 16px 50px}
+.page-card,.checkout-page-card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 18px #10231e0a}
+.page-main h1{font-size:26px;margin:0 0 16px}
+.page-main input,.page-main select,.page-main textarea{font-size:16px}
+.page-main .modal-submit{display:block;text-align:center;text-decoration:none}
+.page-main .field label{font-size:15px}
+.page-main .checkout-page-card .modal-head{margin-bottom:12px}
+.page-main .checkout-page-card .modal-head h3{font-size:24px;margin:4px 0}
+.page-main .checkout-page-card form{display:block}
+.page-main .checkout-page-card .notice{margin:12px 0}
+.page-main .checkout-page-card .form-grid{margin:14px 0}
+.page-main .checkout-page-card .receipt-download{display:block}
+.page-main .checkout-page-card .modal-submit{width:100%}
+.page-main .cart-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.page-main .cart-line img{width:70px;height:70px;object-fit:contain}
+.page-main .cart-line small{display:block}
+.page-main .qty-control{display:flex;align-items:center;gap:8px}
+.page-main .qty-control button{padding:6px 12px;cursor:pointer}
+.page-main .page-action{display:block;background:var(--green);color:white;padding:12px;border:0;border-radius:9px;text-decoration:none;text-align:center;font:600 16px 'Hind Siliguri';margin-top:16px;cursor:pointer}
+@media(max-width:620px){
+ .store-header{height:64px;padding:0 12px;gap:8px}
+ .store-header .logo{margin-right:auto}
+ .store-header .head-actions{margin-left:0}
+ .product-page-main{width:calc(100% - 24px);margin:0 auto}
+ .detail-product{grid-template-columns:minmax(0,1fr);padding:10px;gap:14px}
+ .gallery-main{aspect-ratio:1/1}
+ .detail-info h1{font-size:23px}
+ .detail-buy-row{gap:8px}
+ .detail-buy-now,.detail-add-cart{font-size:15px}
+ .detail-benefits{font-size:13px}
+ .page-card,.checkout-page-card{padding:15px}
+ .page-main .form-grid{grid-template-columns:minmax(0,1fr)}
+ .section-heading h2{font-size:24px}
+ .product-info .product-name,.related-product-name{font-size:16px}
+ .bottom-nav a,.bottom-nav button{font-size:12px}
+}
+
+[hidden]{display:none!important}.page-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;font-family:inherit}.page-card label{display:block;font-weight:600}.cart-button{color:var(--ink);text-decoration:none}
+
+.header-track{color:var(--green);font-weight:600;text-decoration:none;white-space:nowrap}@media(max-width:620px){.header-track{display:none}}
+/* Header alignment: logo and search together, cart and tracking at the right. */
+.store-header{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-width:0}
+.store-header .logo{margin-right:0;flex:0 1 auto;min-width:0}
+.store-header .search-icon{flex:0 0 42px;width:42px;height:42px;line-height:1}
+.store-header .head-actions{margin-left:auto;display:flex;align-items:center;flex:0 0 auto}
+.store-header > .cart-button{margin-left:auto}
+.store-header .cart-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;flex-shrink:0;min-height:42px;line-height:1.2}
+.store-header .cart-button b{margin-left:0}
+.store-header .header-track{flex-shrink:0}
+.receipt-download{display:block;margin:16px auto 10px;cursor:pointer}
+@media(max-width:620px){
+ .store-header{height:64px;min-height:64px;padding:0 12px;gap:8px}
+ .store-header .logo{margin-right:auto;gap:6px}
+ .store-header .head-actions{margin-left:0}
+ .store-header .cart-button{padding:7px 9px;font-size:14px}
+ .store-header .search-icon{width:38px;height:38px;flex-basis:38px}
+}
